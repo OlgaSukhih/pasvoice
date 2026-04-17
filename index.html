@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Passive Voice: Историческая летопись | Тайны и открытия</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1e1a17;
+            background-image: radial-gradient(circle at 10% 20%, #2a241f 0%, #14100e 100%);
+            font-family: 'Segoe UI', 'Cinema', 'Georgia', 'Times New Roman', serif;
+            color: #f2e8d5;
+            padding: 2rem 1rem;
+        }
+
+        /* основной контейнер — пергаментный стиль */
+        .manuscript {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #fef7e0;
+            background: linear-gradient(145deg, #fff6e5 0%, #f7ebd0 100%);
+            color: #2c241a;
+            border-radius: 48px 28px 56px 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 245, 215, 0.8);
+            padding: 2rem 2rem 3rem;
+            transition: all 0.2s;
+        }
+
+        /* заголовки с элементами средневековья */
+        h1 {
+            font-size: 2.8rem;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #7a2e19, #b45a2b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 3px 3px 8px rgba(100, 40, 10, 0.2);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        h1 span {
+            font-size: 2.5rem;
+        }
+
+        .sub {
+            text-align: center;
+            font-style: italic;
+            border-top: 1px solid #d4b48c;
+            border-bottom: 1px solid #d4b48c;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 2rem;
+            padding: 0.5rem 1rem;
+            font-size: 1.2rem;
+            color: #6b3f1c;
+            background: #eedbba80;
+            border-radius: 60px;
+        }
+
+        /* таблица правил — мини-карточки */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .rule-card {
+            background: #2c241ecc;
+            background: linear-gradient(125deg, #2f2822, #231e19);
+            backdrop-filter: blur(2px);
+            color: #f7efdd;
+            border-radius: 28px;
+            padding: 1rem 1.2rem;
+            box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+            border-left: 8px solid #cb7b3c;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+            background: #3a3129;
+        }
+
+        .rule-card h3 {
+            font-size: 1.35rem;
+            border-bottom: 1px dashed #cb7b3c;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .rule-card .formula {
+            font-family: monospace;
+            font-size: 0.9rem;
+            background: #00000055;
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 16px;
+            margin: 8px 0;
+        }
+
+        .rule-card .example {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #ffddb0;
+            margin-top: 6px;
+        }
+
+        /* секция тренировки форм */
+        .training-section {
+            background: #eadbbc80;
+            border-radius: 36px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 0 0 1px #fff3e0, 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .training-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .train-item {
+            background: #fef3e2;
+            border-radius: 24px;
+            padding: 1rem;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+        }
+
+        .train-item p {
+            font-weight: bold;
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .tense-name {
+            background: #7a3e1f;
+            color: #ffefcf;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .train-input {
+            width: 100%;
+            padding: 8px 12px;
+            margin: 8px 0;
+            border: 2px solid #cfb387;
+            border-radius: 40px;
+            background: #fffaf2;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        .train-btn {
+            background: #8b5a2b;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-right: 8px;
+        }
+
+        .train-btn:hover {
+            background: #b46f34;
+            transform: scale(0.97);
+        }
+
+        .feedback {
+            font-size: 0.8rem;
+            margin-top: 6px;
+            color: #2f6b3c;
+            font-weight: 500;
+        }
+
+        /* испытание (большой тест) */
+        .challenge {
+            background: #e7d8bd;
+            border-radius: 40px;
+            padding: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .challenge h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            border-left: 6px solid #b1622c;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-item {
+            background: #fff7ec;
+            margin: 1rem 0;
+            padding: 1rem 1.5rem;
+            border-radius: 32px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            justify-content: space-between;
+        }
+
+        .quiz-text {
+            flex: 2;
+            min-width: 200px;
+            font-weight: 500;
+        }
+
+        .quiz-input {
+            flex: 1;
+            min-width: 180px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid #bc8f60;
+            background: #fffdf9;
+            font-family: monospace;
+        }
+
+        .quiz-status {
+            width: 90px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .global-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            margin: 30px 0 15px;
+        }
+
+        .global-btn {
+            background: #5c3b1f;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 50px;
+            color: #ffefcf;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .global-btn.reset {
+            background: #7e5a3a;
+        }
+
+        .global-btn:hover {
+            background: #9a6e42;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #7a5a3a;
+        }
+
+        @media (max-width: 700px) {
+            .manuscript {
+                padding: 1.2rem;
+            }
+            .quiz-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .quiz-status {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="manuscript">
+    <h1>
+        <span>📜⚜️</span> ПАССИВНАЯ ЛЕТОПИСЬ: ТАЙНЫ, ВОЙНЫ И ОТКРЫТИЯ <span>⚜️🏺</span>
+    </h1>
+    <div style="text-align: center;">
+        <div class="sub">Грамматический кодекс: как рождался страдательный залог сквозь века</div>
+    </div>
+
+    <!-- Свод правил с новыми примерами -->
+    <div class="rules-grid">
+        <div class="rule-card"><h3>📖 Present Simple Passive</h3><div class="formula">am/is/are + V3</div><div class="example">✧ The Rosetta Stone is kept in the British Museum.</div></div>
+        <div class="rule-card"><h3>🏗️ Present Continuous Passive</h3><div class="formula">am/is/are + being + V3</div><div class="example">✧ The ancient tomb is being excavated right now.</div></div>
+        <div class="rule-card"><h3>👑 Present Perfect Passive</h3><div class="formula">has/have + been + V3</div><div class="example">✧ The lost library has never been recovered.</div></div>
+        <div class="rule-card"><h3>⚔️ Past Simple Passive</h3><div class="formula">was/were + V3</div><div class="example">✧ The Viking ship was discovered in 1904.</div></div>
+        <div class="rule-card"><h3>🌉 Past Continuous Passive</h3><div class="formula">was/were + being + V3</div><div class="example">✧ While we watched, the mosaic was being restored.</div></div>
+        <div class="rule-card"><h3>🏛️ Past Perfect Passive</h3><div class="formula">had + been + V3</div><div class="example">✧ The treaty had been signed before the war began.</div></div>
+        <div class="rule-card"><h3>🔮 Future Simple (will)</h3><div class="formula">will + be + V3</div><div class="example">✧ The new chronicle will be published next year.</div></div>
+        <div class="rule-card"><h3>📅 be going to Passive</h3><div class="formula">am/is/are going to be + V3</div><div class="example">✧ The artifacts are going to be displayed in autumn.</div></div>
+        <div class="rule-card"><h3>📜 Infinitive (to)</h3><div class="formula">to + be + V3</div><div class="example">✧ The old fortress has to be fortified before winter.</div></div>
+        <div class="rule-card"><h3>⚜️ Modal (must/can)</h3><div class="formula">modal + be + V3</div><div class="example">✧ The sacred relics must be protected at all costs.</div></div>
+        <div class="rule-card"><h3>😴 Gerund Passive</h3><div class="formula">being + V3</div><div class="example">✧ The knights feared being ambushed in the forest.</div></div>
+    </div>
+
+    <!-- БЛОК ТРЕНИРОВКИ ФОРМ (мини-упражнения) -->
+    <div class="training-section">
+        <h2 style="display: flex; gap: 12px;">🏺 Тренировка: преврати в пассив</h2>
+        <div class="training-grid" id="trainingGrid"></div>
+    </div>
+
+    <!-- ИСПЫТАНИЕ: 12 предложений по историческим событиям -->
+    <div class="challenge">
+        <h2><span>⚔️📜</span> Испытание хроник: все времена пассива</h2>
+        <div id="quizContainer"></div>
+        <div class="global-buttons">
+            <button class="global-btn" id="checkAllBtn">📜 Проверить все ответы</button>
+            <button class="global-btn reset" id="resetAllBtn">⟳ Сбросить все</button>
+        </div>
+        <footer>✧ Впишите пассивную форму согласно контексту ✧</footer>
+    </div>
+</div>
+
+<script>
+    // --- данные для тренировочных карточек (с новыми глаголами) ---
+    const trainingData = [
+        { id: 0, tense: "Present Simple Passive", hint: "The palace ... (visit) every year by tourists.", correct: "is visited", baseVerb: "visit", sentence: "The palace ___ every year by tourists." },
+        { id: 1, tense: "Present Continuous Passive", hint: "The monument ... (repair) at the moment.", correct: "is being repaired", sentence: "The monument ___ right now." },
+        { id: 2, tense: "Present Perfect Passive", hint: "The mysterious letter ... (never / translate).", correct: "has never been translated", sentence: "The mysterious letter ___ ." },
+        { id: 3, tense: "Past Simple Passive", hint: "The ancient city ... (found) in 1873.", correct: "was founded", sentence: "The ancient city ___ in 1873." },
+        { id: 4, tense: "Past Continuous Passive", hint: "When the bell rang, the church ... (renovate).", correct: "was being renovated", sentence: "When the bell rang, the church ___ ." },
+        { id: 5, tense: "Past Perfect Passive", hint: "By 1800, the fortress ... (abandon) completely.", correct: "had been abandoned", sentence: "By 1800, the fortress ___ completely." },
+        { id: 6, tense: "Future with WILL", hint: "The legendary treasure ... (find) one day.", correct: "will be found", sentence: "The legendary treasure ___ one day." },
+        { id: 7, tense: "be going to passive", hint: "The crown jewels ... (display) next week.", correct: "are going to be displayed", sentence: "The crown jewels ___ next week." },
+        { id: 8, tense: "Infinitive with to", hint: "The old scrolls need ... (preserve) carefully.", correct: "to be preserved", sentence: "The old scrolls need ___ carefully." },
+        { id: 9, tense: "Modal (must)", hint: "All evidence ... (examine) by the archaeologist.", correct: "must be examined", sentence: "All evidence ___ by the archaeologist." },
+        { id: 10, tense: "Gerund Passive", hint: "The general avoided ... (capture) by enemies.", correct: "being captured", sentence: "The general avoided ___ by enemies." },
+        { id: 11, tense: "Past Simple Passive (plural)", hint: "Two medieval bridges ... (build) across the river.", correct: "were built", sentence: "Two medieval bridges ___ across the river." }
+    ];
+
+    // данные для большого испытания — 12 новых, исторических, с разными временами
+    const quizData = [
+        { id: 0, text: "The ancient manuscripts ________ (preserve) in the monastery every century.", correct: "are preserved", hint: "Present Simple" },
+        { id: 1, text: "Right now, the mysterious sarcophagus ________ (examine) by scientists.", correct: "is being examined", hint: "Present Continuous" },
+        { id: 2, text: "The legendary Crown of Montezuma ________ (never / recover) by archaeologists.", correct: "has never been recovered", hint: "Present Perfect" },
+        { id: 3, text: "During the great fire, hundreds of scrolls ________ (destroy) in the library.", correct: "were destroyed", hint: "Past Simple" },
+        { id: 4, text: "When I arrived at the dig site, the mosaic floor ________ (clean) by restorers.", correct: "was being cleaned", hint: "Past Continuous" },
+        { id: 5, text: "Before the invasion, the royal treasury ________ (hide) in a secret cave.", correct: "had been hidden", hint: "Past Perfect" },
+        { id: 6, text: "The new archaeological wing ________ (open) by the king next Tuesday.", correct: "will be opened", hint: "Future Simple (will)" },
+        { id: 7, text: "According to the schedule, the ancient ship ________ (raise) from the seabed tomorrow (be going to).", correct: "is going to be raised", hint: "be going to passive" },
+        { id: 8, text: "The secret ritual has ________ (perform) exactly at midnight. (infinitive with to) Rewrite: The ritual needs ________ (perform) correctly.", correct: "to be performed", hint: "infinitive passive (to be + V3)" },
+        { id: 9, text: "The magical amulet must ________ (guard) by the chosen guardians.", correct: "must be guarded", hint: "modal + be + V3" },
+        { id: 10, text: "The prisoners dreaded ________ (chain) in the dark dungeon every night.", correct: "being chained", hint: "gerund passive (being + V3)" },
+        { id: 11, text: "In the 16th century, dozens of galleons ________ (sink) by storms near the coast.", correct: "were sunk", hint: "Past Simple Passive" }
+    ];
+
+    function buildTrainingCards() {
+        const container = document.getElementById('trainingGrid');
+        container.innerHTML = '';
+        trainingData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'train-item';
+            card.innerHTML = `
+                <p><span class="tense-name">${item.tense}</span> <span style="font-size:0.8rem;">${item.hint}</span></p>
+                <div style="font-style:italic;">📌 ${item.sentence}</div>
+                <input type="text" class="train-input" id="trainInput-${item.id}" placeholder="введите пассивную форму..." autocomplete="off">
+                <div><button class="train-btn" data-id="${item.id}">Проверить</button> <span class="feedback" id="trainFeed-${item.id}"></span></div>
+            `;
+            container.appendChild(card);
+        });
+        // Добавляем обработчики на кнопки
+        document.querySelectorAll('.train-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.getAttribute('data-id'));
+                const input = document.getElementById(`trainInput-${id}`);
+                const userAnswer = input.value.trim().toLowerCase();
+                const correct = trainingData[id].correct.toLowerCase();
+                const feedbackSpan = document.getElementById(`trainFeed-${id}`);
+                if (userAnswer === correct) {
+                    feedbackSpan.innerHTML = '✅ Верно!';
+                    feedbackSpan.style.color = '#2a6b2f';
+                } else {
+                    feedbackSpan.innerHTML = `❌ Неверно. Правильно: ${trainingData[id].correct}`;
+                    feedbackSpan.style.color = '#a13e2d';
+                }
+            });
+        });
+    }
+
+    function buildQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+        quizData.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-item';
+            div.setAttribute('data-id', idx);
+            div.innerHTML = `
+                <div class="quiz-text">${idx+1}. ${item.text}</div>
+                <input type="text" class="quiz-input" id="quizInput-${idx}" placeholder="пассивная форма...">
+                <div class="quiz-status" id="quizStatus-${idx}">⏳ ожидает</div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function checkAllQuizzes() {
+        let allOk = true;
+        for (let i = 0; i < quizData.length; i++) {
+            const inputField = document.getElementById(`quizInput-${i}`);
+            const userAnswer = inputField ? inputField.value.trim().toLowerCase() : '';
+            const correctAns = quizData[i].correct.toLowerCase();
+            const statusDiv = document.getElementById(`quizStatus-${i}`);
+            if (userAnswer === correctAns) {
+                if (statusDiv) {
+                    statusDiv.innerHTML = '✅ верно';
+                    statusDiv.style.color = '#2b6e2f';
+                }
+            } else {
+                if (statusDiv) {
+                    statusDiv.innerHTML = `❌ (прав: ${quizData[i].correct})`;
+                    statusDiv.style.color = '#b13b2a';
+                }
+                allOk = false;
+            }
+        }
+        if (allOk) {
+            const banner = document.createElement('div');
+            banner.style.textAlign = 'center';
+            banner.style.marginTop = '16px';
+            banner.style.fontWeight = 'bold';
+            banner.style.backgroundColor = '#c7a86b';
+            banner.style.padding = '8px';
+            banner.style.borderRadius = '60px';
+            banner.innerText = '🏆 Великолепно! Вы овладели летописью страдательного залога! 🏆';
+            const oldBanner = document.querySelector('.challenge .global-banner');
+            if(oldBanner) oldBanner.remove();
+            banner.className = 'global-banner';
+            document.querySelector('.challenge').appendChild(banner);
+            setTimeout(() => banner.remove(), 3500);
+        } else {
+            let warn = document.querySelector('.global-warning');
+            if(!warn) {
+                const msg = document.createElement('div');
+                msg.className = 'global-warning';
+                msg.style.textAlign = 'center';
+                msg.style.marginTop = '12px';
+                msg.style.color = '#aa4a2e';
+                msg.innerText = '✧ Некоторые ответы неверны. Сверьтесь с правилами и попробуйте снова ✧';
+                document.querySelector('.challenge').appendChild(msg);
+                setTimeout(() => msg.remove(), 2500);
+            }
+        }
+    }
+
+    function resetAllQuizzes() {
+        for (let i = 0; i < quizData.length; i++) {
+            const inputField = document.getElementById(`quizInput-${i}`);
+            if (inputField) inputField.value = '';
+            const statusDiv = document.getElementById(`quizStatus-${i}`);
+            if (statusDiv) {
+                statusDiv.innerHTML = '⏳ ожидает';
+                statusDiv.style.color = '';
+            }
+        }
+        // сбросить тренировочные поля и фидбеки
+        for (let i = 0; i < trainingData.length; i++) {
+            const trainInp = document.getElementById(`trainInput-${i}`);
+            if (trainInp) trainInp.value = '';
+            const feedSpan = document.getElementById(`trainFeed-${i}`);
+            if (feedSpan) feedSpan.innerHTML = '';
+        }
+        const banner = document.querySelector('.global-banner');
+        if(banner) banner.remove();
+        const warn = document.querySelector('.global-warning');
+        if(warn) warn.remove();
+    }
+
+    // дополнительно автосохранение ответов не требуется, но добавим проверку отдельных (уже есть кнопки)
+    // также можно реализовать проверку каждого инпута при потере фокуса? не обязательно, но удобно
+    function addSingleQuizCheckListeners() {
+        // для каждого поля ввода в испытании добавим проверку по потери фокуса
+        for (let i = 0; i < quizData.length; i++) {
+            const inp = document.getElementById(`quizInput-${i}`);
+            if (inp) {
+                inp.addEventListener('blur', () => {
+                    const userVal = inp.value.trim().toLowerCase();
+                    const correctVal = quizData[i].correct.toLowerCase();
+                    const statusSpan = document.getElementById(`quizStatus-${i}`);
+                    if (userVal === correctVal) {
+                        statusSpan.innerHTML = '✅ верно';
+                        statusSpan.style.color = '#2b6e2f';
+                    } else if (userVal === '') {
+                        statusSpan.innerHTML = '⏳ ожидает';
+                        statusSpan.style.color = '';
+                    } else {
+                        statusSpan.innerHTML = `❌ неправильно`;
+                        statusSpan.style.color = '#b13b2a';
+                    }
+                });
+            }
+        }
+    }
+
+    // инициализация
+    buildTrainingCards();
+    buildQuiz();
+    addSingleQuizCheckListeners();
+
+    document.getElementById('checkAllBtn').addEventListener('click', checkAllQuizzes);
+    document.getElementById('resetAllBtn').addEventListener('click', resetAllQuizzes);
+
+    // небольшая стилизация для кнопок и удобства
+    const style = document.createElement('style');
+    style.textContent = `.train-input:focus, .quiz-input:focus { outline: none; border-color: #c2823a; box-shadow: 0 0 0 2px #e7bc8e; }`;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>
